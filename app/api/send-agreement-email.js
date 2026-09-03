@@ -9,7 +9,7 @@ function escapeHtml(str) {
   })[c]);
 }
 
-function renderAgreementHtml({ signatureName, signedAt, agreementVersion }) {
+function renderAgreementHtml({ email, signatureName, signedAt, agreementVersion }) {
   const signedDate = new Date(signedAt).toLocaleString("en-US", {
     dateStyle: "long", timeStyle: "short", timeZone: "America/Los_Angeles",
   });
@@ -24,7 +24,7 @@ function renderAgreementHtml({ signatureName, signedAt, agreementVersion }) {
     <h1 style="font-size:22px;font-weight:400;margin-bottom:4px;">Serenity of Body and Mind</h1>
     <p style="font-size:13px;color:#8A7A9C;margin-top:0;">Client Services Agreement — signed copy</p>
     <div style="background:#F5F0FA;border:1px solid #E0D4EC;border-radius:12px;padding:16px 20px;margin:20px 0;font-size:13px;line-height:1.7;">
-      This confirms that <strong>${escapeHtml(signatureName)}</strong> digitally signed the
+      This confirms that <strong>${escapeHtml(signatureName)}</strong> (${escapeHtml(email)}) digitally signed the
       Client Services Agreement (Version ${escapeHtml(agreementVersion)}) on <strong>${signedDate} (Pacific time)</strong>.
     </div>
     ${sectionsHtml}
@@ -65,8 +65,8 @@ export default async function handler(req, res) {
         from: FROM_EMAIL,
         to: [email],
         bcc: [COACH_NOTIFY_EMAIL],
-        subject: "Your Signed Client Services Agreement — Serenity of Body and Mind",
-        html: renderAgreementHtml({ signatureName, signedAt, agreementVersion }),
+        subject: `Signed Client Services Agreement — ${signatureName}`,
+        html: renderAgreementHtml({ email, signatureName, signedAt, agreementVersion }),
       }),
     });
 
